@@ -1,0 +1,24 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canary-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: canary-demo
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: canary-demo
+        track: canary
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - echo '<h1>CANARY VERSION v2</h1>' > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'
+          ports:
+            - containerPort: 80
